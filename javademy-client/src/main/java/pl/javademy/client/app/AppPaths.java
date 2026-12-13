@@ -32,6 +32,16 @@ public final class AppPaths
     }
 
     /**
+     * Zwraca plik lokalnej bazy danych SQLite.
+     *
+     * @return {@code <root>/javademy.db}
+     */
+    public static Path databaseFile()
+    {
+        return root().resolve("javademy.db");
+    }
+
+    /**
      * Zwraca katalog profili użytkowników.
      *
      * @return {@code <root>/data/users}

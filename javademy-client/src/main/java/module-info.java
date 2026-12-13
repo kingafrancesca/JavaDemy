@@ -1,6 +1,6 @@
 /**
- * Klient desktopowy JavaDemy: interfejs JavaFX, treści kursu, wykonywanie kodu ucznia
- * i analiza błędów.
+ * Klient desktopowy JavaDemy: interfejs JavaFX, lokalna baza SQLite, treści kursu,
+ * wykonywanie kodu ucznia i analiza błędów.
  */
 module pl.javademy.client {
     requires javafx.controls;
@@ -8,6 +8,8 @@ module pl.javademy.client {
     requires javafx.media;
     requires com.google.gson;
     requires java.compiler;
+    requires java.sql;
+    requires org.xerial.sqlitejdbc;
 
     opens pl.javademy.client.app to javafx.fxml;
     opens pl.javademy.client.model to com.google.gson;

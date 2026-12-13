@@ -3,39 +3,84 @@ package pl.javademy.client.app;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
+import pl.javademy.client.persistence.Database;
 import pl.javademy.client.ui.LoginView;
 
+import java.sql.SQLException;
 import java.util.Objects;
 
 /**
  * Punkt wejściowy aplikacji JavaDemy.
- * Inicjalizuje okno główne, ładuje czcionki i przechodzi do widoku logowania.
+ * Otwiera lokalną bazę danych, inicjalizuje okno główne, ładuje czcionki
+ * i przechodzi do widoku logowania.
  */
 public class Main extends Application
 {
+    private Database database;
+
     /** Tworzy instancję aplikacji JavaDemy. */
     public Main() {}
 
     /**
      * Uruchamia aplikację JavaDemy.
-     * Ładuje czcionki i wyświetla widok logowania.
+     * Otwiera bazę danych, ładuje czcionki i wyświetla widok logowania.
+     * Gdy bazy nie da się otworzyć, pokazuje komunikat i kończy działanie.
      *
      * @param stage główne okno
      */
     @Override
     public void start(Stage stage)
     {
+        if (!openDatabase()) return;
         loadCustomFonts();
 
         stage.setTitle("JavaDemy");
-        stage.setOnCloseRequest(_ -> { Platform.exit(); System.exit(0); });
+        stage.setOnCloseRequest(_ -> { closeDatabase(); Platform.exit(); System.exit(0); });
 
         var iconUrl = getClass().getResourceAsStream("/images/logo.png");
         if (iconUrl != null) stage.getIcons().add(new javafx.scene.image.Image(iconUrl));
 
         showLoginView(stage);
         stage.show();
+    }
+
+    /**
+     * Zamyka bazę danych przy zamykaniu aplikacji.
+     */
+    @Override
+    public void stop()
+    {
+        closeDatabase();
+    }
+
+    private boolean openDatabase()
+    {
+        try {
+            database = Database.openDefault();
+            return true;
+        }
+        catch (SQLException | RuntimeException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("JavaDemy");
+            alert.setHeaderText("Nie można otworzyć lokalnej bazy danych");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+            Platform.exit();
+            return false;
+        }
+    }
+
+    private void closeDatabase()
+    {
+        if (database == null) return;
+        try {
+            database.close();
+        }
+        catch (SQLException e) {
+            System.err.println("Błąd zamykania bazy danych: " + e.getMessage());
+        }
     }
 
     private void showLoginView(Stage stage)

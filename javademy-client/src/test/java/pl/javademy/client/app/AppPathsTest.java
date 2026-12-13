@@ -86,6 +86,7 @@ class AppPathsTest
         assertEquals(root.resolve("data/attempts"), AppPaths.attemptsDir());
         assertEquals(root.resolve("workspace"), AppPaths.workspaceDir());
         assertEquals(root.resolve("temp/code"), AppPaths.tempCodeDir());
+        assertEquals(root.resolve("javademy.db"), AppPaths.databaseFile());
     }
 
     @Test
@@ -93,7 +94,7 @@ class AppPathsTest
     void subdirectoriesAreDistinctAndInsideRoot(@TempDir Path dir)
     {
         System.setProperty(AppPaths.HOME_PROPERTY, dir.toString());
-        List<Path> dirs = List.of(AppPaths.usersDir(), AppPaths.attemptsDir(), AppPaths.workspaceDir(), AppPaths.tempCodeDir());
+        List<Path> dirs = List.of(AppPaths.usersDir(), AppPaths.attemptsDir(), AppPaths.workspaceDir(), AppPaths.tempCodeDir(), AppPaths.databaseFile());
         assertEquals(dirs.size(), Set.copyOf(dirs).size());
         for (Path p : dirs) assertTrue(p.startsWith(AppPaths.root()), p::toString);
     }
@@ -105,6 +106,7 @@ class AppPathsTest
         System.setProperty(AppPaths.HOME_PROPERTY, dir.toString());
         assertFalse(AppPaths.usersDir().startsWith(AppPaths.workspaceDir()));
         assertFalse(AppPaths.attemptsDir().startsWith(AppPaths.workspaceDir()));
+        assertFalse(AppPaths.databaseFile().startsWith(AppPaths.workspaceDir()));
     }
 
     @Test
@@ -117,6 +119,7 @@ class AppPathsTest
         AppPaths.attemptsDir();
         AppPaths.workspaceDir();
         AppPaths.tempCodeDir();
+        AppPaths.databaseFile();
         assertFalse(Files.exists(root));
     }
 }
