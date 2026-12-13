@@ -1,0 +1,128 @@
+[
+  {
+    "id": "java-intro",
+    "name": "Wprowadzenie do Javy",
+    "description": "Czym jest Java, JVM, bytecode, pierwszy program, struktura kodu i konwencje nazewnictwa.",
+    "order": 1,
+    "lessonIds": [
+      "lesson-intro-1"
+    ]
+  },
+  {
+    "id": "java-basics",
+    "name": "Typy danych i zmienne",
+    "description": "Typy prymitywne, zmienne, operatory arytmetyczne, konwersja typów i tablica ASCII.",
+    "order": 2,
+    "lessonIds": [
+      "lesson-basics-1"
+    ]
+  },
+  {
+    "id": "conditions",
+    "name": "Instrukcje warunkowe",
+    "description": "Instrukcje if/else, switch, operatory logiczne i operator trójargumentowy.",
+    "order": 3,
+    "lessonIds": [
+      "lesson-cond-1"
+    ]
+  },
+  {
+    "id": "loops",
+    "name": "Pętle",
+    "description": "Pętle for, while, do-while, for-each, break, continue i zagnieżdżone pętle.",
+    "order": 4,
+    "lessonIds": [
+      "lesson-loops-1"
+    ]
+  },
+  {
+    "id": "arrays",
+    "name": "Tablice",
+    "description": "Tablice jednowymiarowe i dwuwymiarowe, iteracja, klasa Arrays i podstawowe algorytmy.",
+    "order": 5,
+    "lessonIds": [
+      "lesson-arrays-1"
+    ]
+  },
+  {
+    "id": "methods",
+    "name": "Metody i rekurencja",
+    "description": "Definiowanie metod, parametry, wartość zwracana, przeciążanie i rekurencja.",
+    "order": 6,
+    "lessonIds": [
+      "lesson-methods-1"
+    ]
+  },
+  {
+    "id": "strings",
+    "name": "Napisy - klasa String",
+    "description": "Operacje na Stringach, metody klasy String, StringBuilder i parsowanie tekstu.",
+    "order": 7,
+    "lessonIds": [
+      "lesson-strings-1"
+    ]
+  },
+  {
+    "id": "algorithms-basic",
+    "name": "Algorytmy sortowania i wyszukiwania",
+    "description": "Bubble Sort, Insertion Sort, Merge Sort, Quick Sort oraz wyszukiwanie liniowe i binarne.",
+    "order": 8,
+    "lessonIds": [
+      "lesson-alg1-1"
+    ]
+  },
+  {
+    "id": "algorithms-advanced",
+    "name": "Algorytmy zaawansowane",
+    "description": "Systemy liczbowe, algorytm Kadane'a, wyrażenia nawiasowe, liczby pierwsze, NWD i NWW.",
+    "order": 9,
+    "lessonIds": [
+      "lesson-alg2-1"
+    ]
+  },
+  {
+    "id": "oop-basics",
+    "name": "OOP - Podstawy",
+    "description": "Klasy, obiekty, konstruktory, enkapsulacja, gettery, settery i metody statyczne.",
+    "order": 10,
+    "lessonIds": [
+      "lesson-oop1-1"
+    ]
+  },
+  {
+    "id": "oop-advanced",
+    "name": "OOP - Zaawansowane",
+    "description": "Dziedziczenie, polimorfizm, klasy abstrakcyjne, interfejsy i dynamic dispatch.",
+    "order": 11,
+    "lessonIds": [
+      "lesson-oop2-1"
+    ]
+  },
+  {
+    "id": "exceptions",
+    "name": "Obsługa wyjątków",
+    "description": "try-catch-finally, throw i throws, try-with-resources i własne klasy wyjątków.",
+    "order": 12,
+    "lessonIds": [
+      "lesson-exc-1"
+    ]
+  },
+  {
+    "id": "collections",
+    "name": "Kolekcje",
+    "description": "ArrayList, LinkedList, HashSet, HashMap, TreeMap i klasa Collections.",
+    "order": 13,
+    "lessonIds": [
+      "lesson-col-1"
+    ]
+  },
+  {
+    "id": "files",
+    "name": "Operacje na plikach",
+    "description": "BufferedReader, PrintWriter, Scanner, try-with-resources i wzorzec maturalny.",
+    "order": 14,
+    "lessonIds": [
+      "lesson-files-1"
+    ]
+  }
+]
